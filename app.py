@@ -48,6 +48,22 @@ def index():
         "index.html", message=message, status_class=status_class
     )
 
+@app.route("/ping", methods=["GET"])
+def ping():
+    """Mengembalikan respons sederhana untuk pengecekan koneksi."""
+    return "pong dari container Flask"
+
+
+@app.route("/info", methods=["GET"])
+def info():
+    """Menampilkan informasi versi aplikasi dalam format JSON."""
+    return {
+        "aplikasi": "Portal Login",
+        "versi": "1.0",
+        "repo": "belajar-devsecops-pipeline-2",
+    }
+
+
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000)  # nosemgrep
